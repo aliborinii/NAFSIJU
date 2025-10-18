@@ -1,18 +1,38 @@
 <%- include('../partials/header') %>
-<div class="container mt-4">
-  <h2>➕ New Medication</h2>
-  <form method="POST" action="/doctor/medications/new" class="card p-4 shadow-sm">
-    <label>Patient:</label>
-    <select name="patient_id" class="form-control mb-3">
-      <% patients.forEach(p => { %>
-        <option value="<%= p.id %>"><%= p.full_name %></option>
-      <% }) %>
-    </select>
-    <input type="text" name="medication_name" placeholder="Medication name" class="form-control mb-3" required>
-    <input type="text" name="dosage" placeholder="Dosage (e.g. 500mg)" class="form-control mb-3" required>
-    <input type="text" name="frequency" placeholder="Frequency (e.g. 2x daily)" class="form-control mb-3">
-    <textarea name="instructions" placeholder="Special instructions" class="form-control mb-3"></textarea>
-    <button class="btn btn-primary">Add Medication</button>
-  </form>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add New Medication</title>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; background: #f8f9fa; color: #333; }
+    .container { max-width: 600px; margin: 60px auto; background: #fff; border-radius: 12px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    input, textarea { width: 100%; padding: 10px; margin: 8px 0 16px 0; border: 1px solid #ccc; border-radius: 6px; }
+    label { font-weight: 600; }
+    .btn { background-color: #007bff; color: white; padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; }
+    .btn:hover { background-color: #0056b3; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Add New Medication</h2>
+    <form method="POST" action="/doctor/medications/new">
+      <label>Name</label>
+      <input type="text" name="name" required>
+
+      <label>Dosage</label>
+      <input type="text" name="dosage">
+
+      <label>Frequency</label>
+      <input type="text" name="frequency">
+
+      <label>Instructions</label>
+      <textarea name="instructions" rows="4"></textarea>
+
+      <button class="btn" type="submit">Add Medication</button>
+    </form>
+  </div>
+</body>
+</html>
+
 <%- include('../partials/footer') %>
